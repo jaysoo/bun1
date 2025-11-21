@@ -1,0 +1,26 @@
+{
+  "name": "@claude-repro-buggy/api-e2e",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "implicitDependencies": [
+      "@claude-repro-buggy/api"
+    ],
+    "targets": {
+      "e2e": {
+        "executor": "@nx/jest:jest",
+        "outputs": [
+          "{projectRoot}/test-output/jest/coverage"
+        ],
+        "options": {
+          "jestConfig": "apps/api-e2e/jest.config.ts",
+          "passWithNoTests": true
+        },
+        "dependsOn": [
+          "@claude-repro-buggy/api:build",
+          "@claude-repro-buggy/api:serve"
+        ]
+      }
+    }
+  }
+}
